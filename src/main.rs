@@ -1,7 +1,14 @@
 use std::fs;
 
 fn main() {
-    let pieces = read_file("input.txt");
+    let args: Vec<String> = std::env::args().collect();
+    let path = if args.len() > 1 {
+        args[1].clone()
+    } else {
+        String::from("input.txt")
+    };
+
+    let pieces = read_file(&path);
 
     //let pieces: Vec<u32> = vec![608017, 248460, 962282, 992282, 994725, 177092];
 
@@ -40,6 +47,9 @@ fn read_file(path: &str) -> Vec<u32> {
 }
 
 fn connect_pieces(best: &[u32]) -> String {
+    if best.is_empty() {
+        return String::new();
+    }
     let mut result = format!("{:06}", best[0]);
     for i in 1..best.len() {
         result.push_str(&format!("{:04}", best[i] % 10000));
