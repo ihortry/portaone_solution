@@ -1,5 +1,6 @@
 ## Run
 docker build -t portaone .
+
 docker run portaone
 
 ## Without Docker
